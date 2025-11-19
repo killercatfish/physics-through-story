@@ -1,0 +1,376 @@
+/* ===================================================================
+   PHYSICS THROUGH STORY - CUSTOM STYLES
+   =================================================================== */
+
+/* Color Palette */
+:root {
+    --primary-deep-blue: #1a237e;
+    --secondary-green: #4caf50;
+    --accent-orange: #ff6f00;
+    --light-bg: #f5f5f5;
+    --dark-text: #333333;
+    --space-black: #0d1117;
+}
+
+/* Typography */
+body {
+    font-family: 'Open Sans', sans-serif;
+    color: var(--dark-text);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+}
+
+/* Override Bootstrap primary color */
+.btn-primary {
+    background-color: var(--primary-deep-blue);
+    border-color: var(--primary-deep-blue);
+}
+
+.btn-primary:hover {
+    background-color: #283593;
+    border-color: #283593;
+}
+
+.bg-primary {
+    background-color: var(--primary-deep-blue) !important;
+}
+
+.text-primary {
+    color: var(--primary-deep-blue) !important;
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(135deg, var(--primary-deep-blue) 0%, var(--space-black) 100%);
+    color: white;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    margin-top: 56px; /* Account for fixed navbar */
+}
+
+.hero h1 {
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Navigation */
+.navbar {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.3rem;
+}
+
+/* Unit Color Badges */
+.badge-kinematics {
+    background-color: #2C3E50;
+}
+
+.badge-forces {
+    background-color: #E74C3C;
+}
+
+.badge-energy {
+    background-color: #27AE60;
+}
+
+.badge-momentum {
+    background-color: #8E44AD;
+}
+
+/* Episode Cards */
+.episode-card {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    height: 100%;
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.episode-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.episode-thumbnail {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background-color: var(--light-bg);
+}
+
+/* Materials Section */
+.materials-section {
+    background-color: var(--light-bg);
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-top: 1rem;
+}
+
+.materials-section .btn {
+    margin-bottom: 0.5rem;
+    text-align: left;
+}
+
+/* Sticky Sidebar */
+.sticky-sidebar {
+    position: sticky;
+    top: 80px;
+}
+
+@media (max-width: 991px) {
+    .sticky-sidebar {
+        position: static;
+        margin-top: 2rem;
+    }
+}
+
+/* File Upload Area */
+.file-upload-area {
+    border: 2px dashed var(--primary-deep-blue);
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: center;
+    background-color: #f8f9fa;
+    transition: background-color 0.2s, border-color 0.2s;
+    cursor: pointer;
+}
+
+.file-upload-area:hover {
+    background-color: #e3f2fd;
+}
+
+.file-upload-area.dragover {
+    background-color: #e3f2fd;
+    border-color: var(--accent-orange);
+}
+
+/* Audio Player Styling */
+audio {
+    width: 100%;
+    border-radius: 8px;
+}
+
+/* Iframe Responsiveness */
+iframe {
+    max-width: 100%;
+}
+
+/* Submission Card */
+.submission-card {
+    border-left: 4px solid var(--primary-deep-blue);
+}
+
+.submission-card.graded {
+    border-left-color: var(--secondary-green);
+}
+
+.submission-card.ungraded {
+    border-left-color: var(--accent-orange);
+}
+
+/* Progress Tracker (for future use) */
+.progress-tracker {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+}
+
+.progress-step {
+    flex: 1;
+    text-align: center;
+    padding: 1rem;
+    border-bottom: 3px solid #ddd;
+    position: relative;
+}
+
+.progress-step.completed {
+    border-color: var(--secondary-green);
+}
+
+.progress-step.completed::before {
+    content: '✓';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--secondary-green);
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.progress-step.active {
+    border-color: var(--primary-deep-blue);
+}
+
+/* Episode List Filters */
+.filter-bar {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    margin-bottom: 2rem;
+}
+
+/* Footer */
+footer a:hover {
+    color: var(--accent-orange) !important;
+}
+
+/* Dashboard Stats Cards */
+.stat-card {
+    border-left: 4px solid var(--primary-deep-blue);
+}
+
+.stat-card.success {
+    border-left-color: var(--secondary-green);
+}
+
+.stat-card.warning {
+    border-left-color: var(--accent-orange);
+}
+
+/* Table Responsiveness */
+.table-responsive {
+    border-radius: 8px;
+}
+
+/* Accordion Styling */
+.accordion-button:not(.collapsed) {
+    background-color: var(--primary-deep-blue);
+    color: white;
+}
+
+/* Spinner for Loading States */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* Print Styles */
+@media print {
+    .navbar, 
+    .footer, 
+    .submit-section, 
+    .audio-player,
+    .btn,
+    .filter-bar {
+        display: none !important;
+    }
+    
+    .episode-content {
+        max-width: 100%;
+    }
+    
+    .card {
+        break-inside: avoid;
+    }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .hero {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+        min-height: 400px;
+    }
+    
+    .hero h1 {
+        font-size: 2rem;
+    }
+    
+    .display-3 {
+        font-size: 2.5rem;
+    }
+    
+    .display-4 {
+        font-size: 2rem;
+    }
+}
+
+/* Utility Classes */
+.text-muted-light {
+    color: #999;
+}
+
+.border-start-primary {
+    border-left: 4px solid var(--primary-deep-blue) !important;
+}
+
+.border-start-success {
+    border-left: 4px solid var(--secondary-green) !important;
+}
+
+.border-start-warning {
+    border-left: 4px solid var(--accent-orange) !important;
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Focus States for Accessibility */
+.btn:focus,
+.form-control:focus,
+.form-select:focus {
+    box-shadow: 0 0 0 0.2rem rgba(26, 35, 126, 0.25);
+}
+
+/* Loading Animation */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.loading {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Episode Type Badges */
+.badge.bg-educational {
+    background-color: #1976D2 !important;
+}
+
+.badge.bg-exploratory {
+    background-color: #7B1FA2 !important;
+}
+
+.badge.bg-deep-dive {
+    background-color: #D32F2F !important;
+}
+
+/* Submission Status Icons */
+.status-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+}
+
+.status-icon.graded {
+    background-color: var(--secondary-green);
+    color: white;
+}
+
+.status-icon.ungraded {
+    background-color: var(--accent-orange);
+    color: white;
+}

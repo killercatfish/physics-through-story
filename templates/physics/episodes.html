@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block title %}Physics Episodes - Physics Through Story{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 pt-4">
+    
+    <!-- Page Header -->
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold">Physics Through Story</h1>
+        <p class="lead">Complete high school physics curriculum through hard sci-fi narratives</p>
+    </div>
+    
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+        <div class="row g-3 align-items-center">
+            <div class="col-md-4">
+                <label class="form-label">Filter by Unit:</label>
+                <select class="form-select" onchange="window.location.href='?unit=' + this.value{% if current_difficulty != 'all' %} + '&difficulty={{ current_difficulty }}'{% endif %}">
+                    <option value="all" {% if current_unit == 'all' %}selected{% endif %}>All Units</option>
+                    {% for unit in units %}
+                    <option value="{{ unit }}" {% if current_unit == unit %}selected{% endif %}>{{ unit }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="col-md-4">
+                <label class="form-label">Filter by Difficulty:</label>
+                <select class="form-select" onchange="window.location.href='?difficulty=' + this.value{% if current_unit != 'all' %} + '&unit={{ current_unit }}'{% endif %}">
+                    <option value="all" {% if current_difficulty == 'all' %}selected{% endif %}>All Levels</option>
+                    {% for diff in difficulties %}
+                    <option value="{{ diff }}" {% if current_difficulty == diff %}selected{% endif %}>{{ diff }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="col-md-4">
+                <label class="form-label d-block">&nbsp;</label>
+                {% if current_unit != 'all' or current_difficulty != 'all' %}
+                <a href="{{ url_for('physics_episodes') }}" class="btn btn-outline-secondary w-100">
+                    <i class="bi bi-x-circle"></i> Clear Filters
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    {% if episodes.items %}
+    <!-- Episodes Grid -->
+    <div class="row g-4">
+        {% for episode in episodes.items %}
+        <div class="col-lg-4 col-md-6">
+            <div class="card episode-card shadow-sm h-100">
+                <!-- Thumbnail -->
+                <div class="episode-thumbnail bg-light d-flex align-items-center justify-content-center">
+                    {% if episode.thumbnail_url %}
+                    <img src="{{ episode.thumbnail_url }}" class="w-100 h-100" alt="{{ episode.title }}" style="object-fit: cover;">
+                    {% else %}
+                    <div class="text-center p-4">
+                        <i class="bi bi-play-circle display-1 text-muted"></i>
+                        <p class="mb-0 mt-2 fw-bold">Day {{ episode.day_number }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <div class="card-body">
+                    <!-- Badges -->
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="badge bg-primary">Day {{ episode.day_number }}</span>
+                        <span class="badge {{ episode.badge_class }}">{{ episode.unit }}</span>
+                    </div>
+                    
+                    <!-- Title -->
+                    <h5 class="card-title">{{ episode.title }}</h5>
+                    
+                    <!-- Topic -->
+                    <p class="text-muted small mb-2">
+                        <i class="bi bi-tag"></i> {{ episode.topic }}
+                    </p>
+                    
+                    <!-- Description -->
+                    <p class="card-text small">
+                        {{ episode.description[:150] }}{% if episode.description|length > 150 %}...{% endif %}
+                    </p>
+                    
+                    <!-- Duration & Difficulty -->
+                    <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+                        <small class="text-muted">
+                            <i class="bi bi-clock"></i> {{ episode.duration|format_duration if episode.duration else 'TBD' }}
+                        </small>
+                        {% if episode.difficulty %}
+                        <span class="badge bg-secondary">{{ episode.difficulty }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <!-- Footer -->
+                <div class="card-footer bg-white border-top-0">
+                    <div class="d-grid gap-2">
+                        <a href="{{ url_for('physics_episode', day_number=episode.day_number) }}" 
+                           class="btn btn-primary">
+                            <i class="bi bi-play-circle"></i> View Episode
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <!-- Pagination -->
+    {% if episodes.pages > 1 %}
+    <nav aria-label="Episode navigation" class="mt-5">
+        <ul class="pagination justify-content-center">
+            <li class="page-item {% if not episodes.has_prev %}disabled{% endif %}">
+                <a class="page-link" href="{{ url_for('physics_episodes', page=episodes.prev_num, unit=current_unit, difficulty=current_difficulty) }}">
+                    Previous
+                </a>
+            </li>
+            
+            {% for page_num in episodes.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+                {% if page_num %}
+                <li class="page-item {% if page_num == episodes.page %}active{% endif %}">
+                    <a class="page-link" href="{{ url_for('physics_episodes', page=page_num, unit=current_unit, difficulty=current_difficulty) }}">
+                        {{ page_num }}
+                    </a>
+                </li>
+                {% else %}
+                <li class="page-item disabled"><span class="page-link">...</span></li>
+                {% endif %}
+            {% endfor %}
+            
+            <li class="page-item {% if not episodes.has_next %}disabled{% endif %}">
+                <a class="page-link" href="{{ url_for('physics_episodes', page=episodes.next_num, unit=current_unit, difficulty=current_difficulty) }}">
+                    Next
+                </a>
+            </li>
+        </ul>
+    </nav>
+    {% endif %}
+    
+    {% else %}
+    <!-- No episodes found -->
+    <div class="alert alert-info text-center py-5">
+        <i class="bi bi-info-circle display-4"></i>
+        <p class="lead mt-3 mb-0">No episodes found matching your filters.</p>
+        <a href="{{ url_for('physics_episodes') }}" class="btn btn-primary mt-3">View All Episodes</a>
+    </div>
+    {% endif %}
+    
+    <!-- Resources Link -->
+    <div class="text-center mt-5 pt-5">
+        <h3>Looking for course materials?</h3>
+        <p class="text-muted">Download guided notes, practice problems, and answer keys</p>
+        <a href="{{ url_for('physics_resources') }}" class="btn btn-outline-primary">
+            <i class="bi bi-download"></i> Browse Resources
+        </a>
+    </div>
+    
+</div>
+
+{% endblock %}

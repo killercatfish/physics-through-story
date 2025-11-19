@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Submission Received - Physics Through Story{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 pt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 text-center">
+            
+            <!-- Success Icon -->
+            <div class="display-1 text-success mb-4">
+                <i class="bi bi-check-circle"></i>
+            </div>
+            
+            <!-- Success Message -->
+            <h1 class="display-5 fw-bold mb-3">Work Submitted Successfully!</h1>
+            <p class="lead">Thank you, {{ submission.student_name }}!</p>
+            
+            <!-- Submission Details Card -->
+            <div class="card shadow mt-4 text-start">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Submission Details</h5>
+                </div>
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4">Submission ID:</dt>
+                        <dd class="col-sm-8">
+                            <code class="text-primary">{{ submission.submission_uuid }}</code>
+                        </dd>
+                        
+                        <dt class="col-sm-4">Episode:</dt>
+                        <dd class="col-sm-8">
+                            Day {{ submission.episode.day_number }}: {{ submission.episode.title }}
+                        </dd>
+                        
+                        <dt class="col-sm-4">Assignment:</dt>
+                        <dd class="col-sm-8">{{ submission.assignment_type }}</dd>
+                        
+                        <dt class="col-sm-4">File:</dt>
+                        <dd class="col-sm-8">{{ submission.original_filename }}</dd>
+                        
+                        <dt class="col-sm-4">Submitted:</dt>
+                        <dd class="col-sm-8">{{ submission.submitted_date.strftime('%B %d, %Y at %I:%M %p') }}</dd>
+                        
+                        <dt class="col-sm-4">Email:</dt>
+                        <dd class="col-sm-8">{{ submission.email }}</dd>
+                    </dl>
+                </div>
+            </div>
+            
+            <!-- Next Steps -->
+            <div class="alert alert-info mt-4 text-start">
+                <h5 class="alert-heading">
+                    <i class="bi bi-info-circle"></i> What Happens Next?
+                </h5>
+                <ul class="mb-0">
+                    <li>A confirmation email has been sent to <strong>{{ submission.email }}</strong></li>
+                    <li>Your work will be reviewed within <strong>48-72 hours</strong></li>
+                    <li>You'll receive feedback via email when grading is complete</li>
+                    <li>Keep your submission ID for reference: <code>{{ submission.submission_uuid }}</code></li>
+                </ul>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="d-grid gap-3 d-md-flex justify-content-md-center mt-4">
+                <a href="{{ url_for('submit_work') }}" class="btn btn-primary btn-lg">
+                    <i class="bi bi-upload"></i> Submit Another Assignment
+                </a>
+                <a href="{{ url_for('physics_episodes') }}" class="btn btn-outline-primary btn-lg">
+                    <i class="bi bi-arrow-left"></i> Back to Episodes
+                </a>
+            </div>
+            
+            <!-- Tip -->
+            <div class="mt-5 p-4 bg-light rounded">
+                <p class="mb-0 text-muted">
+                    <i class="bi bi-lightbulb"></i> 
+                    <strong>Tip:</strong> While waiting for feedback, try the next episode or review the 
+                    <a href="{{ url_for('physics_resources') }}">answer keys</a> to check your work!
+                </p>
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+{% endblock %}

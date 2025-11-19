@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}{{ episode.title }} - Physics Through Story{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 pt-4">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="mb-3">
+                <span class="badge bg-secondary">{{ episode.episode_type }}</span>
+            </div>
+            <h1 class="display-5 fw-bold">{{ episode.title }}</h1>
+            <p class="lead">{{ episode.description }}</p>
+            
+            {% if books %}
+            <div class="mb-3">
+                <strong>Books Discussed:</strong>
+                {% for book in books %}
+                <span class="badge bg-primary">{{ book }}</span>
+                {% endfor %}
+            </div>
+            {% endif %}
+            
+            <div class="card shadow-sm mt-4">
+                <div class="card-body">
+                    {% if episode.audio_url %}
+                        {{ episode.audio_url|spotify_embed|safe }}
+                    {% elif episode.youtube_url %}
+                        {{ episode.youtube_url|youtube_embed|safe }}
+                    {% else %}
+                        <p class="text-muted">Audio coming soon!</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+
+{% block title %}Physics Through Story - Learn Physics Through Hard Sci-Fi{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero py-5">
+    <div class="container py-5">
+        <div class="row align-items-center">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="display-3 fw-bold mb-4">Learn Physics The Way Ryland Grace Survived</h1>
+                <p class="lead mb-4">
+                    Master science through hard sci-fi narratives and real systems. When Grace needs to 
+                    calculate orbital velocities to survive, you learn because his life depends on it.
+                </p>
+                <div class="d-grid gap-3 d-md-flex justify-content-md-center">
+                    <a href="{{ url_for('physics_episode', day_number=1) }}" class="btn btn-primary btn-lg px-4">
+                        <i class="bi bi-play-circle"></i> Start Episode 1
+                    </a>
+                    <a href="{{ url_for('scifi_episodes') }}" class="btn btn-outline-light btn-lg px-4">
+                        Explore Sci-Fi Deep Dives
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Three Pillars -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">The Three Pillars of Learning</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="display-1 text-primary mb-3">
+                            <i class="bi bi-book"></i>
+                        </div>
+                        <h4 class="card-title">Hard Sci-Fi Narratives</h4>
+                        <p class="card-text">
+                            Connect physics to <em>Project Hail Mary</em>, <em>The Martian</em>, and more. 
+                            When Ryland Grace needs to calculate orbital velocities to survive, you learn because 
+                            his life depends on it.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="display-1 text-success mb-3">
+                            <i class="bi bi-droplet"></i>
+                        </div>
+                        <h4 class="card-title">Real Systems</h4>
+                        <p class="card-text">
+                            Track water levels, pH changes, sensor data in real aquaponics systems (AKBS). 
+                            Your system <em>is</em> the story you're living. pH crashes are plot twists.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="display-1 text-warning mb-3">
+                            <i class="bi bi-calculator"></i>
+                        </div>
+                        <h4 class="card-title">Rigorous Physics</h4>
+                        <p class="card-text">
+                            College-prep physics with guided notes, practice problems, and step-by-step solutions. 
+                            No shortcuts—just better teaching through narrative urgency.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Episodes -->
+<section class="bg-light py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Featured Content</h2>
+        <div class="row g-4">
+            <!-- Latest Physics Episode -->
+            {% if latest_physics %}
+            <div class="col-lg-6">
+                <div class="card h-100 shadow">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <span class="badge bg-primary">Day {{ latest_physics.day_number }}</span>
+                            <span class="badge {{ latest_physics.badge_class }}">{{ latest_physics.unit }}</span>
+                        </div>
+                        <h4 class="card-title">{{ latest_physics.title }}</h4>
+                        <p class="card-text">{{ latest_physics.description }}</p>
+                        <div class="d-flex justify-content-end align-items-center mt-3">
+                            <a href="{{ url_for('physics_episode', day_number=latest_physics.day_number) }}" 
+                            class="btn btn-primary">
+                                Listen Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            
+            <!-- Latest Sci-Fi Episode -->
+            {% if latest_scifi %}
+            <div class="col-lg-6">
+                <div class="card h-100 shadow">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <span class="badge bg-secondary">{{ latest_scifi.episode_type }}</span>
+                        </div>
+                        <h4 class="card-title">{{ latest_scifi.title }}</h4>
+                        <p class="card-text">{{ latest_scifi.description[:200] }}...</p>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <small class="text-muted">
+                                <i class="bi bi-clock"></i> {{ latest_scifi.duration|format_duration }}
+                            </small>
+                            <a href="{{ url_for('scifi_episode', episode_id=latest_scifi.id) }}" 
+                               class="btn btn-secondary">
+                                Listen Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">How It Works</h2>
+        <div class="row g-4">
+            <div class="col-md-3 text-center">
+                <div class="display-3 text-primary mb-3">
+                    <i class="bi bi-headphones"></i>
+                </div>
+                <h5>1. Listen</h5>
+                <p>15-minute episodes explain one physics concept through sci-fi examples</p>
+            </div>
+            <div class="col-md-3 text-center">
+                <div class="display-3 text-success mb-3">
+                    <i class="bi bi-download"></i>
+                </div>
+                <h5>2. Download</h5>
+                <p>Free companion materials: guided notes, algebra review, practice problems</p>
+            </div>
+            <div class="col-md-3 text-center">
+                <div class="display-3 text-warning mb-3">
+                    <i class="bi bi-pencil"></i>
+                </div>
+                <h5>3. Practice</h5>
+                <p>Work through problems with step-by-step solutions and answer keys</p>
+            </div>
+            <div class="col-md-3 text-center">
+                <div class="display-3 text-info mb-3">
+                    <i class="bi bi-upload"></i>
+                </div>
+                <h5>4. Submit</h5>
+                <p>Upload your work for feedback and track your progress</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats -->
+{% if total_physics > 0 %}
+<section class="bg-primary text-white py-5">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-4">
+                <h2 class="display-4 fw-bold">{{ total_physics }}+</h2>
+                <p class="lead">Physics Episodes</p>
+            </div>
+            <div class="col-md-4">
+                <h2 class="display-4 fw-bold">{{ total_scifi }}+</h2>
+                <p class="lead">Sci-Fi Deep Dives</p>
+            </div>
+            <div class="col-md-4">
+                <h2 class="display-4 fw-bold">{{ total_submissions }}+</h2>
+                <p class="lead">Student Submissions</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Call to Action -->
+<section class="py-5">
+    <div class="container text-center">
+        <h2 class="mb-4">Ready to Start Learning?</h2>
+        <p class="lead mb-4">
+            Join students who are mastering physics through stories they love.
+        </p>
+        <a href="{{ url_for('physics_episodes') }}" class="btn btn-primary btn-lg px-5">
+            Browse All Episodes
+        </a>
+    </div>
+</section>
+
+{% endblock %}

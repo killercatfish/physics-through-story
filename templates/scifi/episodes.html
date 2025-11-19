@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Sci-Fi Deep Dives - Physics Through Story{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 pt-4">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold">Hard Sci-Fi Deep Dives</h1>
+        <p class="lead">AI-generated discussions exploring books as teaching tools</p>
+    </div>
+    
+    {% if episodes.items %}
+    <div class="row g-4">
+        {% for episode in episodes.items %}
+        <div class="col-lg-6">
+            <div class="card episode-card shadow-sm h-100">
+                <div class="card-body">
+                    <div class="mb-3">
+                        <span class="badge bg-{{ episode.episode_type.lower() }}">{{ episode.episode_type }}</span>
+                        {% if episode.duration %}
+                        <span class="badge bg-secondary">{{ episode.duration|format_duration }}</span>
+                        {% endif %}
+                    </div>
+                    <h4 class="card-title">{{ episode.title }}</h4>
+                    <p class="card-text">{{ episode.description[:200] }}...</p>
+                    <a href="{{ url_for('scifi_episode', episode_id=episode.id) }}" 
+                       class="btn btn-primary mt-3">
+                        Listen Now
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-info text-center">
+        <p class="lead">No sci-fi episodes found. Check back soon!</p>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

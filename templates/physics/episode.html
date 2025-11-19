@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+
+{% block title %}Day {{ episode.day_number }}: {{ episode.title }} - Physics Through Story{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 pt-4">
+    
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+            <li class="breadcrumb-item"><a href="{{ url_for('physics_episodes') }}">Physics</a></li>
+            <li class="breadcrumb-item"><a href="{{ url_for('physics_episodes', unit=episode.unit) }}">{{ episode.unit }}</a></li>
+            <li class="breadcrumb-item active">Day {{ episode.day_number }}</li>
+        </ol>
+    </nav>
+    
+    <!-- Episode Header -->
+    <div class="row mb-4">
+        <div class="col-lg-8">
+            <div class="d-flex gap-2 mb-3">
+                <span class="badge bg-primary fs-6">Day {{ episode.day_number }}</span>
+                <span class="badge {{ episode.badge_class }} fs-6">{{ episode.unit }}</span>
+                {% if episode.difficulty %}
+                <span class="badge bg-secondary fs-6">{{ episode.difficulty }}</span>
+                {% endif %}
+            </div>
+            <h1 class="display-5 fw-bold">{{ episode.title }}</h1>
+            <p class="lead text-muted">{{ episode.topic }}</p>
+            {% if episode.duration %}
+            <p class="text-muted">
+                <i class="bi bi-clock"></i> {{ episode.duration|format_duration }}
+            </p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="row">
+        <!-- Main Content Column -->
+        <div class="col-lg-8">
+            
+            <!-- Audio Player Section -->
+            <div class="card mb-4 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title mb-3">
+                        <i class="bi bi-play-circle text-primary"></i> Listen to Episode
+                    </h5>
+                    
+                    {% if episode.audio_url %}
+                        <!-- Spotify Embed -->
+                        {{ episode.audio_url|spotify_embed|safe }}
+                    {% elif episode.youtube_url %}
+                        <!-- YouTube Embed -->
+                        {{ episode.youtube_url|youtube_embed|safe }}
+                    {% else %}
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle"></i> Audio will be available soon!
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Episode Description -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">What You'll Learn</h5>
+                    <p>{{ episode.description }}</p>
+                </div>
+            </div>
+            
+            <!-- Sci-Fi Connection -->
+            {% if episode.scifi_scenes %}
+            <div class="card mb-4 border-start-primary">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="bi bi-book text-primary"></i> Hard Sci-Fi Connection
+                    </h5>
+                    {% if scifi_books %}
+                    <p class="mb-2">
+                        <strong>Books featured:</strong>
+                        {% for book in scifi_books %}
+                        <span class="badge bg-secondary">{{ book }}</span>
+                        {% endfor %}
+                    </p>
+                    {% endif %}
+                    <p>{{ episode.scifi_scenes }}</p>
+                </div>
+            </div>
+            {% endif %}
+            
+            <!-- AKBS Connection -->
+            {% if episode.akbs_examples %}
+            <div class="card mb-4 border-start-success">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="bi bi-droplet text-success"></i> Real Systems (AKBS)
+                    </h5>
+                    <p>{{ episode.akbs_examples }}</p>
+                </div>
+            </div>
+            {% endif %}
+            
+            <!-- Navigation -->
+            <div class="row mt-4 mb-4">
+                <div class="col-6">
+                    {% if prev_episode %}
+                    <a href="{{ url_for('physics_episode', day_number=prev_episode.day_number) }}" 
+                       class="btn btn-outline-primary w-100">
+                        <i class="bi bi-arrow-left"></i> Previous<br>
+                        <small>Day {{ prev_episode.day_number }}: {{ prev_episode.title[:30] }}</small>
+                    </a>
+                    {% endif %}
+                </div>
+                <div class="col-6">
+                    {% if next_episode %}
+                    <a href="{{ url_for('physics_episode', day_number=next_episode.day_number) }}" 
+                       class="btn btn-outline-primary w-100">
+                        Next <i class="bi bi-arrow-right"></i><br>
+                        <small>Day {{ next_episode.day_number }}: {{ next_episode.title[:30] }}</small>
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            
+        </div>
+        
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <div class="sticky-sidebar">
+                
+                <!-- Materials -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="bi bi-download"></i> Free Learning Materials
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        {% if episode.guided_notes_pdf %}
+                        <a href="{{ url_for('download_material', filename=episode.guided_notes_pdf.replace('/materials/', '')) }}" 
+                           class="btn btn-outline-secondary w-100 mb-2 text-start">
+                            <i class="bi bi-file-earmark-text"></i> Guided Notes (PDF)
+                        </a>
+                        {% endif %}
+                        
+                        {% if episode.algebra_review_pdf %}
+                        <a href="{{ url_for('download_material', filename=episode.algebra_review_pdf.replace('/materials/', '')) }}" 
+                           class="btn btn-outline-secondary w-100 mb-2 text-start">
+                            <i class="bi bi-calculator"></i> Algebra Review (PDF)
+                        </a>
+                        {% endif %}
+                        
+                        {% if episode.practice_problems_pdf %}
+                        <a href="{{ url_for('download_material', filename=episode.practice_problems_pdf.replace('/materials/', '')) }}" 
+                           class="btn btn-outline-secondary w-100 mb-2 text-start">
+                            <i class="bi bi-pencil"></i> Practice Problems (PDF)
+                        </a>
+                        {% endif %}
+                        
+                        {% if episode.answer_key_pdf %}
+                        <a href="{{ url_for('download_material', filename=episode.answer_key_pdf.replace('/materials/', '')) }}" 
+                           class="btn btn-outline-secondary w-100 mb-2 text-start">
+                            <i class="bi bi-check-circle"></i> Answer Key (PDF)
+                        </a>
+                        {% endif %}
+                        
+                        {% if not (episode.guided_notes_pdf or episode.algebra_review_pdf or episode.practice_problems_pdf or episode.answer_key_pdf) %}
+                        <p class="text-muted mb-0">Materials coming soon!</p>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <!-- Submit Work -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">
+                            <i class="bi bi-upload"></i> Submit Your Work
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="small">Completed the practice problems? Submit your work for feedback!</p>
+                        <a href="{{ url_for('submit_work', episode_id=episode.id) }}" 
+                           class="btn btn-success w-100">
+                            Submit Work
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Info -->
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h6 class="card-title">Episode Info</h6>
+                        <ul class="list-unstyled mb-0 small">
+                            <li class="mb-2">
+                                <i class="bi bi-tag text-muted"></i> <strong>Unit:</strong> {{ episode.unit }}
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-graph-up text-muted"></i> <strong>Topic:</strong> {{ episode.topic }}
+                            </li>
+                            {% if episode.difficulty %}
+                            <li class="mb-2">
+                                <i class="bi bi-speedometer text-muted"></i> <strong>Level:</strong> {{ episode.difficulty }}
+                            </li>
+                            {% endif %}
+                            {% if episode.published_date %}
+                            <li>
+                                <i class="bi bi-calendar text-muted"></i> <strong>Published:</strong> {{ episode.published_date.strftime('%B %Y') }}
+                            </li>
+                            {% endif %}
+                        </ul>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+    
+</div>
+
+{% endblock %}

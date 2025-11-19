@@ -1,0 +1,318 @@
+{% extends "base.html" %}
+
+{% block title %}{{ episode.title }} - Interactive Worksheet{% endblock %}
+
+{% block extra_head %}
+<style>
+.question-card {
+    background: #f8f9fa;
+    border-left: 4px solid #3498db;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 8px;
+}
+
+.answer-input {
+    border: 2px solid #3498db;
+    border-radius: 4px;
+    padding: 8px;
+    font-size: 1.1em;
+    width: 100px;
+    text-align: center;
+}
+
+.answer-input.correct {
+    border-color: #28a745;
+    background-color: #d4edda;
+}
+
+.answer-input.incorrect {
+    border-color: #dc3545;
+    background-color: #f8d7da;
+}
+
+.feedback {
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 4px;
+    display: none;
+}
+
+.feedback.correct {
+    background-color: #d4edda;
+    color: #155724;
+    display: block;
+}
+
+.feedback.incorrect {
+    background-color: #f8d7da;
+    color: #721c24;
+    display: block;
+}
+
+.hint-box {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 4px;
+    display: none;
+}
+
+.score-badge {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 pt-4">
+    
+    <!-- Score Badge (Floating) -->
+    <div class="score-badge">
+        <h5 class="mb-2">📊 Your Score</h5>
+        <h2 id="score-display" class="text-primary mb-0">0/10</h2>
+        <small class="text-muted">Questions correct</small>
+    </div>
+    
+    <div class="row">
+        <div class="col-lg-8">
+            
+            <h1 class="mb-4">{{ episode.title }}</h1>
+            <h3 class="text-muted mb-4">Interactive Worksheet</h3>
+            
+            <div class="alert alert-info">
+                <strong>💡 How this works:</strong> Type your answers and click "Check Answer" for instant feedback!
+            </div>
+            
+            <!-- Question 1 -->
+            <div class="question-card">
+                <h4>Question 1: Calculate Displacement</h4>
+                <p>A car starts at position <strong>x₀ = 10 m</strong> and ends at <strong>x = 50 m</strong>.</p>
+                
+                <div class="my-3">
+                    <p><strong>Step 1:</strong> Find Δx</p>
+                    <p>Δx = x<sub>final</sub> - x<sub>initial</sub></p>
+                    <p>Δx = <input type="number" class="answer-input" id="q1-final" placeholder="?"> 
+                       - <input type="number" class="answer-input" id="q1-initial" placeholder="?"> 
+                       = <input type="number" class="answer-input" id="q1-displacement" placeholder="?"> m</p>
+                </div>
+                
+                <button class="btn btn-primary" onclick="checkQ1()">Check Answer</button>
+                <button class="btn btn-outline-secondary" onclick="toggleHint('q1')">💡 Hint</button>
+                
+                <div class="hint-box" id="q1-hint">
+                    <strong>Hint:</strong> Displacement = Final position - Initial position. Plug in the numbers!
+                </div>
+                
+                <div class="feedback" id="q1-feedback"></div>
+            </div>
+            
+            <!-- Question 2 -->
+            <div class="question-card">
+                <h4>Question 2: Calculate Velocity</h4>
+                <p>Using the displacement from Question 1, if the time elapsed is <strong>Δt = 8 seconds</strong>:</p>
+                
+                <div class="my-3">
+                    <p><strong>Step 2:</strong> Find average velocity</p>
+                    <p>v<sub>avg</sub> = Δx / Δt</p>
+                    <p>v<sub>avg</sub> = <input type="number" class="answer-input" id="q2-displacement" placeholder="?"> 
+                       / <input type="number" class="answer-input" id="q2-time" placeholder="?"> 
+                       = <input type="number" step="0.1" class="answer-input" id="q2-velocity" placeholder="?"> m/s</p>
+                </div>
+                
+                <button class="btn btn-primary" onclick="checkQ2()">Check Answer</button>
+                <button class="btn btn-outline-secondary" onclick="toggleHint('q2')">💡 Hint</button>
+                
+                <div class="hint-box" id="q2-hint">
+                    <strong>Hint:</strong> Divide your displacement by 8 seconds. Remember: velocity = distance/time!
+                </div>
+                
+                <div class="feedback" id="q2-feedback"></div>
+            </div>
+            
+            <!-- Question 3 -->
+            <div class="question-card">
+                <h4>Question 3: Negative Velocity</h4>
+                <p>A rocket moves from <strong>x = 100 m</strong> to <strong>x = 60 m</strong> in <strong>10 seconds</strong>.</p>
+                
+                <div class="my-3">
+                    <p>What is the velocity?</p>
+                    <p>v = <input type="number" step="0.1" class="answer-input" id="q3-velocity" placeholder="?"> m/s</p>
+                </div>
+                
+                <button class="btn btn-primary" onclick="checkQ3()">Check Answer</button>
+                <button class="btn btn-outline-secondary" onclick="toggleHint('q3')">💡 Hint</button>
+                
+                <div class="hint-box" id="q3-hint">
+                    <strong>Hint:</strong> When an object moves backward (smaller position), velocity is NEGATIVE!
+                </div>
+                
+                <div class="feedback" id="q3-feedback"></div>
+            </div>
+            
+            <!-- Summary -->
+            <div class="card mt-4 bg-light">
+                <div class="card-body">
+                    <h5>🎉 Worksheet Complete!</h5>
+                    <p id="final-score" class="mb-0">Answer all questions to see your final score.</p>
+                    <button class="btn btn-success mt-3" id="submit-btn" style="display:none;" onclick="submitWorksheet()">
+                        📝 Submit for Grading
+                    </button>
+                </div>
+            </div>
+            
+        </div>
+        
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <div class="card sticky-top" style="top: 100px;">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">📚 Resources</h5>
+                </div>
+                <div class="card-body">
+                    <a href="{{ url_for('physics_episode', day_number=episode.day_number) }}" 
+                       class="btn btn-outline-primary w-100 mb-2">
+                        🎧 Listen to Episode
+                    </a>
+                    <button class="btn btn-outline-secondary w-100 mb-2" onclick="showFormulas()">
+                        📐 Show Formulas
+                    </button>
+                    <button class="btn btn-outline-warning w-100" onclick="showAnswers()">
+                        🔓 Show All Answers
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</div>
+
+<script>
+let score = 0;
+let totalQuestions = 3;
+let questionsCorrect = new Set();
+
+function updateScore() {
+    score = questionsCorrect.size;
+    document.getElementById('score-display').textContent = `${score}/${totalQuestions}`;
+    
+    if (score === totalQuestions) {
+        document.getElementById('final-score').innerHTML = 
+            `<strong>🎉 Perfect Score!</strong> You got all ${totalQuestions} questions correct!`;
+        document.getElementById('submit-btn').style.display = 'block';
+    }
+}
+
+function toggleHint(questionId) {
+    const hint = document.getElementById(questionId + '-hint');
+    hint.style.display = hint.style.display === 'none' ? 'block' : 'none';
+}
+
+function showFeedback(questionId, correct, message) {
+    const feedback = document.getElementById(questionId + '-feedback');
+    feedback.className = 'feedback ' + (correct ? 'correct' : 'incorrect');
+    feedback.innerHTML = correct ? 
+        '✓ ' + message : 
+        '✗ ' + message;
+}
+
+// Question 1: Displacement
+function checkQ1() {
+    const final = parseFloat(document.getElementById('q1-final').value);
+    const initial = parseFloat(document.getElementById('q1-initial').value);
+    const displacement = parseFloat(document.getElementById('q1-displacement').value);
+    
+    const correctFinal = 50;
+    const correctInitial = 10;
+    const correctDisplacement = 40;
+    
+    if (final === correctFinal && initial === correctInitial && displacement === correctDisplacement) {
+        showFeedback('q1', true, 'Perfect! Δx = 50 - 10 = 40 m');
+        document.getElementById('q1-displacement').classList.add('correct');
+        questionsCorrect.add('q1');
+        updateScore();
+    } else {
+        showFeedback('q1', false, 'Not quite. Remember: Δx = x_final - x_initial. Try again!');
+        document.getElementById('q1-displacement').classList.add('incorrect');
+    }
+}
+
+// Question 2: Velocity
+function checkQ2() {
+    const displacement = parseFloat(document.getElementById('q2-displacement').value);
+    const time = parseFloat(document.getElementById('q2-time').value);
+    const velocity = parseFloat(document.getElementById('q2-velocity').value);
+    
+    const correctVelocity = 5.0;
+    
+    if (displacement === 40 && time === 8 && Math.abs(velocity - correctVelocity) < 0.1) {
+        showFeedback('q2', true, 'Excellent! v = 40/8 = 5 m/s');
+        document.getElementById('q2-velocity').classList.add('correct');
+        questionsCorrect.add('q2');
+        updateScore();
+    } else {
+        showFeedback('q2', false, 'Check your math. Displacement = 40m, Time = 8s. What\'s 40÷8?');
+        document.getElementById('q2-velocity').classList.add('incorrect');
+    }
+}
+
+// Question 3: Negative Velocity
+function checkQ3() {
+    const velocity = parseFloat(document.getElementById('q3-velocity').value);
+    const correctVelocity = -4.0;
+    
+    if (Math.abs(velocity - correctVelocity) < 0.1) {
+        showFeedback('q3', true, 'Correct! Velocity is negative because the rocket moved backward (from 100 to 60). v = (60-100)/10 = -4 m/s');
+        document.getElementById('q3-velocity').classList.add('correct');
+        questionsCorrect.add('q3');
+        updateScore();
+    } else {
+        showFeedback('q3', false, 'Remember: moving to a SMALLER position = negative velocity! Calculate (60-100)/10');
+        document.getElementById('q3-velocity').classList.add('incorrect');
+    }
+}
+
+function showFormulas() {
+    alert(`📐 KEY FORMULAS:
+
+Displacement: Δx = x_final - x_initial
+
+Velocity: v = Δx / Δt
+
+Remember:
+- Positive = moving right/forward
+- Negative = moving left/backward`);
+}
+
+function showAnswers() {
+    if (confirm('Are you sure? This will show all answers!')) {
+        document.getElementById('q1-final').value = 50;
+        document.getElementById('q1-initial').value = 10;
+        document.getElementById('q1-displacement').value = 40;
+        
+        document.getElementById('q2-displacement').value = 40;
+        document.getElementById('q2-time').value = 8;
+        document.getElementById('q2-velocity').value = 5;
+        
+        document.getElementById('q3-velocity').value = -4;
+        
+        alert('All answers filled in! Now try to understand WHY these are the answers.');
+    }
+}
+
+function submitWorksheet() {
+    alert('🎉 Worksheet submitted! In the full version, this would save to your account and notify your teacher.');
+    // TODO: AJAX call to save answers to database
+}
+</script>
+
+{% endblock %}

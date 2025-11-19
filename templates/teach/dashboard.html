@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+
+{% block title %}Teacher Dashboard - Physics Through Story{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid mt-5 pt-4">
+    
+    <div class="row mb-4">
+        <div class="col">
+            <h1 class="display-6 fw-bold">
+                <i class="bi bi-speedometer2"></i> Teacher Dashboard
+            </h1>
+            <p class="text-muted">Welcome back, {{ current_user.full_name or current_user.username }}!</p>
+        </div>
+    </div>
+    
+    <!-- Stats Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card stat-card shadow-sm">
+                <div class="card-body">
+                    <h6 class="text-muted text-uppercase mb-2">Total Submissions</h6>
+                    <h2 class="mb-0">{{ total_submissions }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card stat-card warning shadow-sm">
+                <div class="card-body">
+                    <h6 class="text-muted text-uppercase mb-2">Ungraded</h6>
+                    <h2 class="mb-0 text-warning">{{ ungraded_count }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card stat-card success shadow-sm">
+                <div class="card-body">
+                    <h6 class="text-muted text-uppercase mb-2">Graded</h6>
+                    <h2 class="mb-0 text-success">{{ graded_count }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Filter Bar -->
+    <div class="card shadow-sm mb-3">
+        <div class="card-body">
+            <div class="row g-3 align-items-center">
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Filter by Status:</label>
+                    <select class="form-select" onchange="window.location.href='?status=' + this.value">
+                        <option value="all" {% if status_filter == 'all' %}selected{% endif %}>All Submissions</option>
+                        <option value="ungraded" {% if status_filter == 'ungraded' %}selected{% endif %}>Ungraded Only</option>
+                        <option value="graded" {% if status_filter == 'graded' %}selected{% endif %}>Graded Only</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Submissions Table -->
+    {% if submissions.items %}
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <h5 class="mb-0">Student Submissions</h5>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Student</th>
+                        <th>Episode</th>
+                        <th>Assignment</th>
+                        <th>Submitted</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for submission in submissions.items %}
+                    <tr>
+                        <td>
+                            <strong>{{ submission.student_name }}</strong><br>
+                            <small class="text-muted">{{ submission.email }}</small>
+                        </td>
+                        <td>
+                            <span class="badge bg-primary">Day {{ submission.episode.day_number }}</span><br>
+                            <small>{{ submission.episode.title[:40] }}</small>
+                        </td>
+                        <td>{{ submission.assignment_type }}</td>
+                        <td>
+                            {{ submission.submitted_date.strftime('%m/%d/%Y') }}<br>
+                            <small class="text-muted">{{ submission.submitted_date.strftime('%I:%M %p') }}</small>
+                        </td>
+                        <td>
+                            {% if submission.graded %}
+                            <span class="badge bg-success">
+                                <i class="bi bi-check-circle"></i> Graded
+                            </span>
+                            {% else %}
+                            <span class="badge bg-warning">
+                                <i class="bi bi-clock"></i> Pending
+                            </span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="btn-group btn-group-sm">
+                                <a href="{{ url_for('view_submission', submission_id=submission.id) }}" 
+                                   class="btn btn-outline-primary" title="View/Grade">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <a href="{{ url_for('download_submission', submission_id=submission.id) }}" 
+                                   class="btn btn-outline-secondary" title="Download">
+                                    <i class="bi bi-download"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Pagination -->
+    {% if submissions.pages > 1 %}
+    <nav aria-label="Submission navigation" class="mt-3">
+        <ul class="pagination justify-content-center">
+            <li class="page-item {% if not submissions.has_prev %}disabled{% endif %}">
+                <a class="page-link" href="{{ url_for('dashboard', page=submissions.prev_num, status=status_filter) }}">
+                    Previous
+                </a>
+            </li>
+            {% for page_num in submissions.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+                {% if page_num %}
+                <li class="page-item {% if page_num == submissions.page %}active{% endif %}">
+                    <a class="page-link" href="{{ url_for('dashboard', page=page_num, status=status_filter) }}">
+                        {{ page_num }}
+                    </a>
+                </li>
+                {% else %}
+                <li class="page-item disabled"><span class="page-link">...</span></li>
+                {% endif %}
+            {% endfor %}
+            <li class="page-item {% if not submissions.has_next %}disabled{% endif %}">
+                <a class="page-link" href="{{ url_for('dashboard', page=submissions.next_num, status=status_filter) }}">
+                    Next
+                </a>
+            </li>
+        </ul>
+    </nav>
+    {% endif %}
+    
+    {% else %}
+    <div class="alert alert-info text-center">
+        <i class="bi bi-inbox display-4"></i>
+        <p class="lead mt-3">No submissions found.</p>
+        {% if status_filter != 'all' %}
+        <a href="{{ url_for('dashboard') }}" class="btn btn-primary">View All Submissions</a>
+        {% endif %}
+    </div>
+    {% endif %}
+    
+</div>
+
+{% endblock %}

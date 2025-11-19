@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Physics Units - Physics Through Story{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 pt-4">
+    <h1 class="display-5 fw-bold text-center mb-5">Physics by Unit</h1>
+    
+    {% for unit_name, episodes in units.items() %}
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">{{ unit_name }}</h3>
+        </div>
+        <div class="list-group list-group-flush">
+            {% for episode in episodes %}
+            <a href="{{ url_for('physics_episode', day_number=episode.day_number) }}" 
+               class="list-group-item list-group-item-action">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="mb-1">Day {{ episode.day_number }}: {{ episode.title }}</h5>
+                        <p class="mb-0 text-muted small">{{ episode.topic }}</p>
+                    </div>
+                    <span class="badge bg-secondary">{{ episode.difficulty or 'Standard' }}</span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block title %}Physics Calculators{% endblock %}
+
+{% block extra_head %}
+<style>
+.calculator-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 15px;
+    padding: 30px;
+    margin: 20px 0;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.calc-input {
+    background: rgba(255,255,255,0.9);
+    border: none;
+    padding: 15px;
+    font-size: 1.2em;
+    border-radius: 8px;
+    width: 100%;
+    margin: 10px 0;
+}
+
+.calc-result {
+    background: rgba(255,255,255,0.2);
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+    font-size: 1.5em;
+    text-align: center;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 pt-4">
+    <h1 class="text-center mb-5">🧮 Live Physics Calculators</h1>
+    
+    <!-- Velocity Calculator -->
+    <div class="calculator-card">
+        <h3>⚡ Velocity Calculator</h3>
+        <p>Calculate average velocity from displacement and time</p>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <label>Initial Position (x₀):</label>
+                <input type="number" class="calc-input" id="vel-x0" placeholder="meters" oninput="calculateVelocity()">
+            </div>
+            <div class="col-md-6">
+                <label>Final Position (x):</label>
+                <input type="number" class="calc-input" id="vel-x" placeholder="meters" oninput="calculateVelocity()">
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <label>Time Elapsed (Δt):</label>
+                <input type="number" class="calc-input" id="vel-t" placeholder="seconds" oninput="calculateVelocity()">
+            </div>
+        </div>
+        
+        <div class="calc-result" id="vel-result">
+            Enter values above to calculate velocity
+        </div>
+    </div>
+    
+    <!-- Acceleration Calculator -->
+    <div class="calculator-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+        <h3>🚀 Acceleration Calculator</h3>
+        <p>Calculate acceleration from velocity change</p>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <label>Initial Velocity (v₀):</label>
+                <input type="number" class="calc-input" id="acc-v0" placeholder="m/s" oninput="calculateAcceleration()">
+            </div>
+            <div class="col-md-6">
+                <label>Final Velocity (v):</label>
+                <input type="number" class="calc-input" id="acc-v" placeholder="m/s" oninput="calculateAcceleration()">
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <label>Time (Δt):</label>
+                <input type="number" class="calc-input" id="acc-t" placeholder="seconds" oninput="calculateAcceleration()">
+            </div>
+        </div>
+        
+        <div class="calc-result" id="acc-result">
+            Enter values above to calculate acceleration
+        </div>
+    </div>
+    
+</div>
+
+<script>
+function calculateVelocity() {
+    const x0 = parseFloat(document.getElementById('vel-x0').value);
+    const x = parseFloat(document.getElementById('vel-x').value);
+    const t = parseFloat(document.getElementById('vel-t').value);
+    
+    if (isNaN(x0) || isNaN(x) || isNaN(t) || t === 0) {
+        return;
+    }
+    
+    const displacement = x - x0;
+    const velocity = displacement / t;
+    
+    const result = document.getElementById('vel-result');
+    result.innerHTML = `
+        <div><strong>Displacement:</strong> Δx = ${displacement.toFixed(2)} m</div>
+        <div style="font-size: 2em; margin: 15px 0;"><strong>Velocity: ${velocity.toFixed(2)} m/s</strong></div>
+        <div><small>Formula: v = (${x} - ${x0}) / ${t} = ${velocity.toFixed(2)} m/s</small></div>
+    `;
+}
+
+function calculateAcceleration() {
+    const v0 = parseFloat(document.getElementById('acc-v0').value);
+    const v = parseFloat(document.getElementById('acc-v').value);
+    const t = parseFloat(document.getElementById('acc-t').value);
+    
+    if (isNaN(v0) || isNaN(v) || isNaN(t) || t === 0) {
+        return;
+    }
+    
+    const deltaV = v - v0;
+    const acceleration = deltaV / t;
+    
+    const result = document.getElementById('acc-result');
+    result.innerHTML = `
+        <div><strong>Velocity Change:</strong> Δv = ${deltaV.toFixed(2)} m/s</div>
+        <div style="font-size: 2em; margin: 15px 0;"><strong>Acceleration: ${acceleration.toFixed(2)} m/s²</strong></div>
+        <div><small>Formula: a = (${v} - ${v0}) / ${t} = ${acceleration.toFixed(2)} m/s²</small></div>
+    `;
+}
+</script>
+
+{% endblock %}

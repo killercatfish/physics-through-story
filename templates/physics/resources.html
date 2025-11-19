@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Resources - Physics Through Story{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 pt-4">
+    
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold">Course Resources</h1>
+        <p class="lead">Download all companion materials organized by unit</p>
+    </div>
+    
+    {% for unit_name, episodes in units.items() %}
+    <div class="accordion mb-4" id="accordion{{ loop.index }}">
+        <div class="accordion-item shadow-sm">
+            <h2 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" 
+                        data-bs-target="#collapse{{ loop.index }}">
+                    <strong>{{ unit_name }}</strong> <span class="badge bg-secondary ms-2">{{ episodes|length }} Episodes</span>
+                </button>
+            </h2>
+            <div id="collapse{{ loop.index }}" class="accordion-collapse collapse show">
+                <div class="accordion-body">
+                    {% for episode in episodes %}
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h5>Day {{ episode.day_number }}: {{ episode.title }}</h5>
+                            <div class="row g-2 mt-2">
+                                {% if episode.guided_notes_pdf %}
+                                <div class="col-md-3">
+                                    <a href="{{ url_for('download_material', filename=episode.guided_notes_pdf.replace('/materials/', '')) }}" 
+                                       class="btn btn-outline-primary btn-sm w-100">
+                                        <i class="bi bi-file-earmark-text"></i> Guided Notes
+                                    </a>
+                                </div>
+                                {% endif %}
+                                {% if episode.algebra_review_pdf %}
+                                <div class="col-md-3">
+                                    <a href="{{ url_for('download_material', filename=episode.algebra_review_pdf.replace('/materials/', '')) }}" 
+                                       class="btn btn-outline-primary btn-sm w-100">
+                                        <i class="bi bi-calculator"></i> Algebra Review
+                                    </a>
+                                </div>
+                                {% endif %}
+                                {% if episode.practice_problems_pdf %}
+                                <div class="col-md-3">
+                                    <a href="{{ url_for('download_material', filename=episode.practice_problems_pdf.replace('/materials/', '')) }}" 
+                                       class="btn btn-outline-primary btn-sm w-100">
+                                        <i class="bi bi-pencil"></i> Practice Problems
+                                    </a>
+                                </div>
+                                {% endif %}
+                                {% if episode.answer_key_pdf %}
+                                <div class="col-md-3">
+                                    <a href="{{ url_for('download_material', filename=episode.answer_key_pdf.replace('/materials/', '')) }}" 
+                                       class="btn btn-outline-success btn-sm w-100">
+                                        <i class="bi bi-check-circle"></i> Answer Key
+                                    </a>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    
+    <div class="alert alert-info mt-5">
+        <h5><i class="bi bi-info-circle"></i> About These Materials</h5>
+        <p class="mb-0">All materials are provided free of charge. If you find them helpful, consider sharing this resource with other students and teachers!</p>
+    </div>
+    
+</div>
+
+{% endblock %}
